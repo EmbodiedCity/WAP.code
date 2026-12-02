@@ -7,8 +7,8 @@
 <p align="center"><b>Rewriting Robot Observations for Robust Policy Execution</b></p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/arXiv-coming%20soon-b31b1b" alt="arXiv coming soon">
   <a href="https://embodiedcity.github.io/WAP/"><img src="https://img.shields.io/badge/Project-Page-blue" alt="Project page"></a>
-  <a href="https://github.com/EmbodiedCity/WAP.code"><img src="https://img.shields.io/badge/Code-GitHub-181717" alt="Inference code on GitHub"></a>
   <a href="https://huggingface.co/EmbodiedCity/WAP"><img src="https://img.shields.io/badge/Model-Hugging%20Face-ffd21e" alt="Model on Hugging Face"></a>
   <a href="https://huggingface.co/datasets/EmbodiedCity/WAP"><img src="https://img.shields.io/badge/Dataset-Hugging%20Face-ffd21e" alt="Dataset on Hugging Face"></a>
 </p>
@@ -20,7 +20,6 @@ WAP generates a three-camera RGB observation from an appearance reference, the c
 | Resource | Contents |
 | --- | --- |
 | [Project page](https://embodiedcity.github.io/WAP/) | Method, RoboTwin rollout videos and policy evaluation results |
-| [Inference code](https://github.com/EmbodiedCity/WAP.code) (this repository) | Single-frame inference, FlashAR runtime patches and example inputs |
 | [Model](https://huggingface.co/EmbodiedCity/WAP) | Step-2,000 BF16 checkpoint in 16 safetensors shards, model configuration and UNIS text tokenizer |
 | [Dataset](https://huggingface.co/datasets/EmbodiedCity/WAP) | Tokenized RoboTwin training and held-out frame-prediction examples in eight shards, with a dataset manifest |
 
@@ -87,21 +86,19 @@ The command encodes each input onto a 15 × 60 visual-token grid, generates a ta
 - **Depth.** Supply a 960 × 240 8-bit PNG with the same camera order. Encode valid depth in millimetres as `round(255 * clip(1 - depth_mm / 1000, 0, 1))` and set invalid pixels to zero. A 2-D grayscale image or three identical RGB channels are accepted. Nearby surfaces appear brighter.
 - **Prompt.** Copy the example prompt and edit the scene and object descriptions. Preserve the two input `<|VIS_PLH|>` tokens in reference–depth order and end the file with `<|extra_100|><|VIS_PLH|><|extra_101|>`. The prompt and visual grids must fit within the 8,192-token context. [Example prompt](examples/prompt.txt) · [Runtime template](prompts/robotwin/v1/runtime.txt)
 
-## Acknowledgments and citation
-
-We thank the Xiaomi-Robotics-U0 team for releasing the pretrained model and inference code that WAP builds on. WAP fine-tunes Xiaomi-Robotics-U0 for depth-conditioned RoboTwin observations and uses FlashAR to decode the three camera views. [Official model card](https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-U0) · [Technical report](https://arxiv.org/abs/2607.11643)
-
-The bundled source and FlashAR-specific vLLM patches retain their upstream attribution. [Upstream license](src/xiaomi/upstream_xiaomi_u0/LICENSE) · [Patch provenance](src/frozen/service37/inference/xr_u0_flashar/third_party/vllm/README.md)
-
-The Xiaomi-Robotics-U0 authors recommend the following citation for the base model.
+## Citation
 
 ```bibtex
-@misc{li2026xiaomiroboticsu0,
-  title         = {{Xiaomi-Robotics-U0}: Unified Embodied Synthesis with World Foundation Model},
-  author        = {Xinghang Li and Jun Guo and Qiwei Li and Long Qian and Hang Lai and Yueze Wang and Hongyu Yan and Jiahang Cao and Xi Chen and Jingen Qu and Jiaxi Song and Nan Sun and Hanye Zhao and Futeng Liu and Wanli Peng and Heyun Wang and Yunhong Wang and Caoyu Xia and Jack Zhao and Diyun Xiang and Hangjun Ye and Heng Qu and Huaping Liu and Jason Li},
-  year          = {2026},
-  eprint        = {2607.11643},
-  archivePrefix = {arXiv},
-  url           = {https://arxiv.org/abs/2607.11643}
+@misc{fang2026worldasprompt,
+  title  = {{World-as-Prompt}: Rewriting Robot Observations for Robust Policy Execution},
+  author = {Fang, Jianjie and Wang, Ziyou and Zheng, Yichun and
+            Wang, Zhaolu and Tang, Rongze and Xu, Jiacheng and
+            Liu, Xvyuan and Gao, Chen and Wu, Wei and
+            Chen, Xinlei and Li, Yong},
+  year   = {2026}
 }
 ```
+
+## Acknowledgments
+
+We thank the [Xiaomi-Robotics-U0 team](https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-U0) for releasing the pretrained model used in WAP.
