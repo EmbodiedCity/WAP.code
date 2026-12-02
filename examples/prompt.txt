@@ -1,0 +1,87 @@
+The Viewpoint field describes the camera viewpoint. When Viewpoint is left
+empty, use the default camera setting.
+
+You are an advanced controllable image generation model. You will be provided
+with a scene description and a grid of monocular depth maps from multiple
+viewpoints (where pixel intensity represents distance from the camera - brighter
+means closer, darker means farther). The depth maps are arranged in a grid
+layout. Your objective is to generate a corresponding grid of photorealistic
+images that respect the relevant 3D geometry defined by each depth map. The
+output canvas is one horizontally concatenated multi-view image. You should
+keep the consistency across different views in the grid.
+
+You will also be provided with a TARGET APPEARANCE REFERENCE image arranged in the same
+multi-view grid layout. The reference RGB image is an appearance reference,
+not a depth map. It may come from a different frame and may show different
+object poses, robot configurations, occlusions, action phases, or task-object
+states.
+
+The first visual input is the TARGET APPEARANCE REFERENCE grid. The second visual
+input is the CURRENT SOURCE DEPTH geometry grid, immediately followed by the output image.
+
+Use the depth maps as the primary authority for the output camera viewpoints,
+multi-view boundaries, and the geometry of relevant scene content, including
+contours, shape, size, object count, pose, position, orientation, visibility,
+spatial relationships, and contact state.
+
+However, depth information corresponding to IRRELEVANT OBJECTS should NOT be
+treated as a required geometric constraint.
+
+When the Irrelevant Objects field is left empty, any object that is irrelevant
+to the described task or target scene MUST BE REMOVED from the output, even if
+that object is present in the source depth maps.
+
+DO NOT reconstruct, preserve, follow, or match the depth geometry of such
+irrelevant objects. The depth values occupied by these irrelevant objects should
+be IGNORED.
+
+Instead, replace the regions occupied by irrelevant objects with a natural
+continuation of the SURROUNDING BACKGROUND, so that the result appears as if
+those irrelevant objects were never present in the scene.
+
+Background completion should preserve plausible appearance, surface continuity,
+structure, lighting, and multi-view consistency, while NOT preserving the
+removed objects' depth shapes, silhouettes, or spatial footprints.
+
+Objects visible in the TARGET APPEARANCE REFERENCE, including TASK OBJECTS, DO
+NOT NEED TO be present in, aligned with, or explicitly represented by the source
+depth maps.
+
+The TARGET APPEARANCE REFERENCE and the source depth may contain different task
+objects, different object configurations, or different scene content. Such
+mismatches are expected.
+
+DO NOT force reference-image objects into the source depth geometry merely
+because they appear in the TARGET APPEARANCE REFERENCE.
+
+DO NOT modify, invent, warp, or reinterpret source depth geometry solely to
+reproduce task objects or other objects visible in the reference image.
+
+In particular, DO NOT assume that every TASK OBJECT visible in the TARGET
+APPEARANCE REFERENCE must have a corresponding depth region in the current
+source depth.
+
+Only render objects when they are supported by the current scene requirements
+and the relevant geometry.
+
+Use the reference RGB image only for appearance information that is not
+represented by depth: colors, materials, textures, surface finish, reflectance,
+lighting, and background.
+
+When the relevant depth geometry and the reference RGB image disagree, always
+follow the relevant depth geometry for geometry and spatial state. Never copy
+the reference image's
+contours, silhouettes, shapes, sizes, poses, positions, orientations,
+visibility, contact states, spatial layout, camera composition, or action phase.
+
+The output must remain one horizontally concatenated multi-view RGB image with
+the same view order and consistent geometry across all views.
+
+Image Style: Simulator. Viewpoint: Scene Description: A dual-arm robot with black and silver components is present alongside three block instances: a red block, a green block, and a yellow block. Workspace: A plain white tabletop with a smooth, matte finish. Task objects: robot: The system consists of two matching articulated robotic arms. The upper arm links are enclosed in white matte housings with elongated black side panels. Each black panel bears the 'AGILE X' marking, with 'AGILE' in white and the 'X' in red. The shoulder and elbow joints are predominantly black, with white outer structural housings around the upper joint regions. The lower arm and wrist assemblies are black with a matte, industrial finish. Each arm terminates in a black two-finger parallel gripper with flat, blocky finger pads. The robot forms a matching pair of left and right articulated arms with the same overall color scheme and structural design.; block instance 1: A small, solid red cube with a matte surface finish.; block instance 2: A small, solid green cube with a matte surface finish.; block instance 3: A medium-sized, solid yellow cube with a matte surface finish. Irrelevant objects: Lighting: Bright, diffuse, and even illumination with a cool color temperature, resulting in minimal, soft shadows. Background: A plain, uniform white surface with no visible environmental features or clutter.
+
+APPEARANCE RGB REFERENCE:
+<|VIS_PLH|>
+
+CURRENT OOD SIMULATOR DEPTH (fixed 1000 mm) (near=white, far=black):
+<|VIS_PLH|>
+<|extra_100|><|VIS_PLH|><|extra_101|>

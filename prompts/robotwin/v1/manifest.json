@@ -1,0 +1,19 @@
+{
+  "schema": "fiction-prompt-bundle-v1",
+  "dataset": "robotwin",
+  "version": "v1",
+  "assets": {
+    "runtime": {
+      "file": "runtime.txt",
+      "sha256": "b179e7dde4600ded5d3ab8ec77fc42e9dd3d2d47f30e14495a1e65a6a78824ed"
+    },
+    "runtime_robot": {
+      "file": "runtime-robot.txt",
+      "sha256": "5e22d85da3b2b97ff57fa1b2f530181caab10180df8791536074bbc36f3b27b9"
+    },
+    "runtime_suffix": {
+      "file": "runtime-suffix.txt",
+      "sha256": "2b4a1286e07e391668628896f643a1d5c99219aa48c0f8c865a1e026e4ab5ed1"
+    }
+  }
+}

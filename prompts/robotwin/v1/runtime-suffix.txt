@@ -1,0 +1,8 @@
+
+
+FIXED BASE FIRST-FRAME APPEARANCE REFERENCE (top_camera | left_arm_camera | right_arm_camera):
+<|VIS_PLH|>
+
+SIMULATOR INVERSE DEPTH AT TARGET t (top_camera | left_arm_camera | right_arm_camera; near=white, far=black):
+<|VIS_PLH|>
+<|extra_100|><|VIS_PLH|><|extra_101|>
