@@ -7,7 +7,7 @@
 <p align="center"><b>Rewriting Robot Observations for Robust Policy Execution</b></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/arXiv-coming%20soon-b31b1b" alt="arXiv coming soon">
+  <a href="https://arxiv.org/abs/2612.03472"><img src="https://img.shields.io/badge/arXiv-2612.03472-b31b1b" alt="arXiv: 2612.03472"></a>
   <a href="https://embodiedcity.github.io/WAP/"><img src="https://img.shields.io/badge/Project-Page-blue" alt="Project page"></a>
   <a href="https://huggingface.co/EmbodiedCity/WAP"><img src="https://img.shields.io/badge/Model-Hugging%20Face-ffd21e" alt="Model on Hugging Face"></a>
   <a href="https://huggingface.co/datasets/EmbodiedCity/WAP"><img src="https://img.shields.io/badge/Dataset-Hugging%20Face-ffd21e" alt="Dataset on Hugging Face"></a>
@@ -95,7 +95,11 @@ The command encodes each input onto a 15 × 60 visual-token grid, generates a ta
             Wang, Zhaolu and Tang, Rongze and Xu, Jiacheng and
             Liu, Xvyuan and Gao, Chen and Wu, Wei and
             Chen, Xinlei and Li, Yong},
-  year   = {2026}
+  year   = {2026},
+  eprint = {2612.03472},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2612.03472}
 }
 ```
 
